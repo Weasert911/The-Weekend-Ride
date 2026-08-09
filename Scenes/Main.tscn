@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://4cjskomaoetw"]
+
+[ext_resource type="PackedScene" uid="uid://bkocmikuwh563" path="res://Scenes/MAP.tscn" id="1_idj7w"]
+[ext_resource type="PackedScene" uid="uid://cp1wsml47iao8" path="res://Scenes/car#1.tscn" id="2_kln2b"]
+
+[node name="GAME" type="Node3D"]
+
+[node name="NormalCar1" parent="." instance=ExtResource("2_kln2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.084611416, 0)
+
+[node name="auto_collision" parent="." instance=ExtResource("1_idj7w")]

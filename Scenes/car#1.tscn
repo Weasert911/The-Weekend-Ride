@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://cp1wsml47iao8"]
+
+[ext_resource type="Script" uid="uid://dg4vokxicf1kh" path="res://scripts/car#1.gd" id="1_2j8m7"]
+[ext_resource type="ArrayMesh" uid="uid://b0g34irydb5sf" path="res://assets/Car/NormalCar1.obj" id="1_3fqkj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3fqkj"]
+size = Vector3(1.3458557, 0.8489075, 4.0337524)
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_2j8m7")
+
+[node name="NormalCar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("1_3fqkj")
+
+[node name="Camera_Mount" type="Node3D" parent="NormalCar1"]
+transform = Transform3D(0.99984765, 0.005248039, 0.016644653, 0, 0.9537169, -0.30070576, -0.017452404, 0.30065995, 0.9535716, -0.05778345, 0.8009336, -1.733304)
+
+[node name="Camera3D" type="Camera3D" parent="NormalCar1/Camera_Mount"]
+transform = Transform3D(-1.0000002, -2.5559949e-08, -8.360283e-08, 0, 0.9563049, -0.29237172, 8.74228e-08, -0.29237172, -0.9563049, 0.017620657, 0.16249973, -1.244148)
+
+[node name="Lights Mount" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights Mount"]
+transform = Transform3D(-0.9997314, 0, -0.02317594, -0.004299023, 0.9826452, 0.1854453, 0.022773724, 0.18549511, -0.9823813, -0.5735729, 0.46637982, 2.1284418)
+light_indirect_energy = 8.778
+shadow_enabled = true
+distance_fade_enabled = true
+spot_angle = 12.395929
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Lights Mount"]
+transform = Transform3D(-0.9997314, 0, -0.02317594, -0.004299023, 0.9826452, 0.1854453, 0.022773724, 0.18549511, -0.9823813, 0.5342866, 0.4717365, 2.1586463)
+layers = 0
+shadow_enabled = true
+distance_fade_enabled = true
+spot_angle = 12.395929
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016189575, 0.44230652, 0.05984497)
+shape = SubResource("BoxShape3D_3fqkj")
